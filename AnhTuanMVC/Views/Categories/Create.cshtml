@@ -1,0 +1,66 @@
+﻿@model BusinessObjects.Models.Category
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Create Category</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <!-- Category Name -->
+                        <div class="mb-3">
+                            <label asp-for="CategoryName" class="form-label"></label>
+                            <input asp-for="CategoryName" class="form-control" placeholder="Enter category name" />
+                            <span asp-validation-for="CategoryName" class="text-danger"></span>
+                        </div>
+
+                        <!-- Category Description -->
+                        <div class="mb-3">
+                            <label asp-for="CategoryDesciption" class="form-label"></label>
+                            <textarea asp-for="CategoryDesciption" class="form-control" rows="3" placeholder="Enter description"></textarea>
+                            <span asp-validation-for="CategoryDesciption" class="text-danger"></span>
+                        </div>
+
+                        <!-- Parent Category -->
+                        <div class="mb-3">
+                            <label asp-for="ParentCategoryId" class="form-label"></label>
+                            <select asp-for="ParentCategoryId" class="form-select" asp-items="ViewBag.ParentCategoryId">
+                                <option value="">-- None (Root Category) --</option>
+                            </select>
+                            <span asp-validation-for="ParentCategoryId" class="text-danger"></span>
+                        </div>
+
+                        <!-- IsActive -->
+                        <div class="mb-3">
+                            <label asp-for="IsActive" class="form-label"></label>
+                            <select asp-for="IsActive" class="form-select">
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+                            <span asp-validation-for="IsActive" class="text-danger"></span>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">Create</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

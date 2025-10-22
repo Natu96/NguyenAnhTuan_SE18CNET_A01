@@ -1,0 +1,80 @@
+﻿@model BusinessObjects.Models.NewsArticle
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="card shadow-lg border-danger">
+                <div class="card-header bg-danger text-white text-center">
+                    <h3>Confirm Deletion</h3>
+                </div>
+
+                <div class="card-body">
+                    <p class="text-center text-muted mb-4">
+                        Are you sure you want to delete the following news article?
+                    </p>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <tbody>
+                                <tr>
+                                    <th class="w-25">Title</th>
+                                    <td>@Html.DisplayFor(model => model.NewsTitle)</td>
+                                </tr>
+                                <tr>
+                                    <th>Headline</th>
+                                    <td>@Html.DisplayFor(model => model.Headline)</td>
+                                </tr>
+                                <tr>
+                                    <th>Created Date</th>
+                                    <td>@Html.DisplayFor(model => model.CreatedDate)</td>
+                                </tr>
+                                <tr>
+                                    <th>Content</th>
+                                    <td>@Html.DisplayFor(model => model.NewsContent)</td>
+                                </tr>
+                                <tr>
+                                    <th>Source</th>
+                                    <td>@Html.DisplayFor(model => model.NewsSource)</td>
+                                </tr>
+                                <tr>
+                                    <th>Status</th>
+                                    <td>@Html.DisplayFor(model => model.NewsStatus)</td>
+                                </tr>
+                                <tr>
+                                    <th>Updated By</th>
+                                    <td>@Html.DisplayFor(model => model.UpdatedById)</td>
+                                </tr>
+                                <tr>
+                                    <th>Modified Date</th>
+                                    <td>@Html.DisplayFor(model => model.ModifiedDate)</td>
+                                </tr>
+                                <tr>
+                                    <th>Category</th>
+                                    <td>@Html.DisplayFor(model => model.Category.CategoryDesciption)</td>
+                                </tr>
+                                <tr>
+                                    <th>Created By</th>
+                                    <td>@Html.DisplayFor(model => model.CreatedBy.AccountId)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <form asp-action="Delete" class="text-center mt-4">
+                        <input type="hidden" asp-for="NewsArticleId" />
+                        <button type="submit" class="btn btn-danger px-4">
+                            <i class="bi bi-trash3"></i> Delete
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary ms-3 px-4">
+                            <i class="bi bi-arrow-left-circle"></i> Back to List
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

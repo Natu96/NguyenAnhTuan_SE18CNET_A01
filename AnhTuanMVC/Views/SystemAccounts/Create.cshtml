@@ -1,0 +1,68 @@
+﻿@model BusinessObjects.Models.SystemAccount
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h3 class="mb-0">Create New Account</h3>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="AccountId" class="form-label fw-bold"></label>
+                            <input asp-for="AccountId" class="form-control form-control-lg" placeholder="Enter Account ID" />
+                            <span asp-validation-for="AccountId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AccountName" class="form-label fw-bold"></label>
+                            <input asp-for="AccountName" class="form-control form-control-lg" placeholder="Enter Account Name" />
+                            <span asp-validation-for="AccountName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AccountEmail" class="form-label fw-bold"></label>
+                            <input asp-for="AccountEmail" class="form-control form-control-lg" placeholder="Enter Email Address" type="email" />
+                            <span asp-validation-for="AccountEmail" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AccountRole" class="form-label fw-bold"></label>
+                            <input asp-for="AccountRole" class="form-control form-control-lg" placeholder="Enter Role (e.g., Admin, Editor)" />
+                            <span asp-validation-for="AccountRole" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AccountPassword" class="form-label fw-bold"></label>
+                            <input asp-for="AccountPassword" class="form-control form-control-lg" type="password" placeholder="Enter Password" />
+                            <span asp-validation-for="AccountPassword" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-center mt-4">
+                            <button type="submit" class="btn btn-success btn-lg px-5 me-3">
+                                <i class="bi bi-save"></i> Create
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary btn-lg px-5">
+                                <i class="bi bi-arrow-left-circle"></i> Back to List
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

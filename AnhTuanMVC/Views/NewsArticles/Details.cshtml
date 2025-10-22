@@ -1,0 +1,70 @@
+﻿@model BusinessObjects.Models.NewsArticle
+
+@{
+    ViewData["Title"] = "News Article Details";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-md-11">
+
+            <div class="card shadow border-0 rounded-3">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h2 class="mb-1">@Model.NewsTitle</h2>
+                    <small class="text-light">Headline: @Model.Headline</small>
+                </div>
+
+                <div class="card-body px-5 py-4" style="font-size: 1.05rem;">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3 text-muted fw-semibold">Created Date:</dt>
+                        <dd class="col-sm-9">@Model.CreatedDate?.ToString("dd/MM/yyyy")</dd>
+
+                        <dt class="col-sm-3 text-muted fw-semibold">News Content:</dt>
+                        <dd class="col-sm-9">
+                            <div class="border rounded p-3 bg-light" style="min-height:150px;">
+                                @Model.NewsContent
+                            </div>
+                        </dd>
+
+                        <dt class="col-sm-3 text-muted fw-semibold">Source:</dt>
+                        <dd class="col-sm-9">@Model.NewsSource</dd>
+
+                        <dt class="col-sm-3 text-muted fw-semibold">Status:</dt>
+                        <dd class="col-sm-9">
+                            @if (Model.NewsStatus == true)
+                            {
+                                <span class="badge bg-success px-3 py-2">Published</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary px-3 py-2">Draft</span>
+                            }
+                        </dd>
+
+                        <dt class="col-sm-3 text-muted fw-semibold">Category:</dt>
+                        <dd class="col-sm-9">@Model.Category?.CategoryDesciption</dd>
+
+                        <dt class="col-sm-3 text-muted fw-semibold">Created By:</dt>
+                        <dd class="col-sm-9">@Model.CreatedBy?.AccountId</dd>
+
+                        <dt class="col-sm-3 text-muted fw-semibold">Updated By:</dt>
+                        <dd class="col-sm-9">@Model.UpdatedById</dd>
+
+                        <dt class="col-sm-3 text-muted fw-semibold">Last Modified:</dt>
+                        <dd class="col-sm-9">@Model.ModifiedDate?.ToString("dd/MM/yyyy")</dd>
+                    </dl>
+                </div>
+
+                <div class="card-footer bg-light text-center py-3">
+                    <a asp-action="Edit" asp-route-id="@Model.NewsArticleId" class="btn btn-warning btn-lg me-3 px-4">
+                        <i class="bi bi-pencil-square"></i> Edit
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary btn-lg px-4">
+                        <i class="bi bi-arrow-left-circle"></i> Back to List
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

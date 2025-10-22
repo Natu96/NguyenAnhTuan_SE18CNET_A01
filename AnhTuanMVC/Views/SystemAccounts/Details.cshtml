@@ -1,0 +1,57 @@
+﻿@model BusinessObjects.Models.SystemAccount
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-primary text-white text-center py-3 rounded-top-4">
+                    <h3 class="mb-0">Account Details</h3>
+                </div>
+                <div class="card-body px-5 py-4">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 fw-bold text-secondary">
+                            @Html.DisplayNameFor(model => model.AccountName)
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.AccountName)
+                        </dd>
+
+                        <dt class="col-sm-4 fw-bold text-secondary">
+                            @Html.DisplayNameFor(model => model.AccountEmail)
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.AccountEmail)
+                        </dd>
+
+                        <dt class="col-sm-4 fw-bold text-secondary">
+                            @Html.DisplayNameFor(model => model.AccountRole)
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.AccountRole)
+                        </dd>
+
+                        <dt class="col-sm-4 fw-bold text-secondary">
+                            @Html.DisplayNameFor(model => model.AccountPassword)
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.AccountPassword)
+                        </dd>
+                    </dl>
+                </div>
+
+                <div class="card-footer bg-light text-center py-3 rounded-bottom-4">
+                    <a asp-action="Edit" asp-route-id="@Model?.AccountId" class="btn btn-warning px-4 me-2">
+                        <i class="bi bi-pencil-square"></i> Edit
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary px-4">
+                        <i class="bi bi-arrow-left-circle"></i> Back to List
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
